@@ -152,9 +152,24 @@ const filterButtons =
 
 let activeCategory = "All";
 
-
+// This section suggested by ChatGPT to keep the saved count won't be lost by page refresh, 
+// but I modified it to use the correct variable name for the project list container.
 // Store saved project IDs
-const savedIds = [];
+let savedIds = [];
+
+try {
+
+  savedIds = JSON.parse(localStorage.getItem("savedProjects")) || [];
+
+  if (!Array.isArray(savedIds)) {
+    savedIds = [];
+  }
+
+} catch (error) {
+
+  savedIds = [];
+
+}
 
 
 // Display projects based on search and category
@@ -169,6 +184,10 @@ function renderProjects() {
     : "";
 
   const filteredProjects = projects.filter(project => {
+    // Exclude the introduction project
+    if (project.id === 0) {
+      return false;
+    }
 
     const matchesCategory =
       activeCategory === "All" ||
@@ -319,6 +338,16 @@ if (projectList) {
 
     }
 
+    // This section suggested by ChatGPT ensures that every Save or Unsave action updates both:
+    //  - The saved-project counter on the homepage
+    //  - The stored project IDs used by the Details introduction dialog
+    // Save updated project IDs
+    localStorage.setItem(
+      "savedProjects",
+      JSON.stringify(savedIds)
+    );
+
+    // Update saved counter
     if (savedCount) {
       savedCount.textContent = savedIds.length;
     }
@@ -334,3 +363,9 @@ if (projectList) {
 
 // Render all eight projects when the page loads
 renderProjects();
+// Without this change, the saved buttons might correctly show Saved, 
+// but the counter could still display 0 after refreshing.
+// Restore saved counter when the page loads
+if (savedCount) {
+  savedCount.textContent = savedIds.length;
+}

@@ -34,6 +34,7 @@ if (themeBtn) {
 
 }
 
+
 // ========================================
 // 2. Dynamic Project Detail Page
 // ========================================
@@ -43,7 +44,8 @@ function getSelectedProject() {
 
   const urlParams = new URLSearchParams(window.location.search);
 
-  const projectId = Number(urlParams.get("id"));
+  // Use Project 0 when no ID is provided
+  const projectId = Number(urlParams.get("id") ?? 0);
 
   return projects.find(project => project.id === projectId);
 
@@ -98,7 +100,7 @@ function renderProjectDetails() {
 
   // Project overview
   document.querySelector("#detailOverview").textContent =
-    project.description;
+    project.overview || project.description;
 
 
   // Project tools
@@ -119,15 +121,16 @@ function renderProjectDetails() {
 
   // Project focus
   document.querySelector("#detailResults").textContent =
+    project.results ||
     `This ${project.type.toLowerCase()} project focuses on ${project.category.toLowerCase()}.`;
 
 
   // FAQ answers
   document.querySelector("#faqAnswerOne").textContent =
-    project.description;
+    project.faqOne || project.description;
 
   document.querySelector("#faqAnswerTwo").textContent =
-    project.tools.join(", ");
+    project.faqTwo || project.tools.join(", ");
 
 
   // Sidebar metadata
@@ -149,3 +152,100 @@ function renderProjectDetails() {
 
 // Initialize project details
 renderProjectDetails();
+
+
+// ========================================
+// 3. Saved Projects Counter
+// ========================================
+
+// Read saved project IDs from localStorage
+function getSavedProjects() {
+
+  let savedProjects = [];
+
+  try {
+
+    savedProjects =
+      JSON.parse(localStorage.getItem("savedProjects")) || [];
+
+    if (!Array.isArray(savedProjects)) {
+      savedProjects = [];
+    }
+
+  } catch (error) {
+
+    savedProjects = [];
+
+  }
+
+  return savedProjects;
+
+}
+
+
+// ========================================
+// 4. Welcome Dialog for Project 0
+// ========================================
+
+// Display the introduction dialog
+function initializeWelcomeDialog() {
+
+  const project = getSelectedProject();
+
+  // Only display the dialog for Project 0
+  if (!project || project.id !== 0) {
+    return;
+  }
+
+  const dialog = document.querySelector("#welcomeDialog");
+
+  const closeButton =
+    document.querySelector("#closeWelcomeDialog");
+
+  const dismissButton =
+    document.querySelector("#dismissWelcomeDialog");
+
+  const savedCount =
+    document.querySelector("#welcomeSavedCount");
+
+  if (!dialog) {
+    return;
+  }
+
+
+  // Display saved project count
+  const savedProjects = getSavedProjects();
+
+  if (savedCount) {
+    savedCount.textContent = savedProjects.length;
+  }
+
+
+  // Open welcome dialog
+  dialog.showModal();
+
+
+  // Close using X button
+  if (closeButton) {
+
+    closeButton.addEventListener("click", () => {
+      dialog.close();
+    });
+
+  }
+
+
+  // Close using Continue Reading button
+  if (dismissButton) {
+
+    dismissButton.addEventListener("click", () => {
+      dialog.close();
+    });
+
+  }
+
+}
+
+
+// Initialize welcome dialog
+initializeWelcomeDialog();
