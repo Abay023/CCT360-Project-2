@@ -87,3 +87,9 @@ aside .card {
   }
 
 }
+
+
+/* Keep active text white on hover */
+.navbar-nav .nav-link.active:hover {
+  color: #ffffff;
+}
