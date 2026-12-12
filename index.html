@@ -2,244 +2,225 @@
 <html lang="en" data-bs-theme="light">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Project Atlas | Livia Hu</title>
+    <title>Project Atlas | Livia Hu</title>
 
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
 
-  <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
 
-  <!-- Load project data before main.js -->
-  <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+    <!-- Load project data before main.js -->
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 
 <body>
 
-  <!-- Header and Navigation -->
-  <header class="container my-4">
+    <!-- Header and Navigation -->
+    <header class="container my-4">
 
-    <nav
-      class="d-flex justify-content-between align-items-center flex-wrap gap-3"
-      aria-label="Main navigation">
+        <nav class="navbar sm:navbar-expand fg-2" aria-label="Main navigation">
 
-      <a href="index.html" class="navbar-brand">
-        Project Atlas 
-      </a>
+            <div class="container-fluid">
 
-      <div class="d-flex gap-2 flex-wrap">
+                <!-- Brand -->
+                <a class="navbar-brand" href="index.html">
+                    Project Atlas
+                </a>
 
-        <a
-          href="index.html"
-          class="btn-subtle theme-secondary"
-          aria-current="page">
-          Projects
-        </a>
+                <!-- Mobile Menu Button -->
+                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation">
 
-        <a
-          href="detail.html"
-          class="btn-subtle theme-secondary">
-          Project Details
-        </a>
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
 
-        <a
-          href="contact.html"
-          class="btn-subtle theme-secondary">
-          Contact
-        </a>
+                </button>
 
-        <button
-          type="button"
-          id="themeBtn"
-          class="btn-subtle theme-secondary"
-          aria-pressed="false">
-          Dark mode
-        </button>
+                <!-- Navigation Drawer -->
+                <dialog class="drawer drawer-end" id="navbarNav" aria-labelledby="navbarNavLabel">
 
-      </div>
+                    <div class="drawer-header">
 
-    </nav>
+                        <h2 class="drawer-title h5" id="navbarNavLabel">
+                            Menu
+                        </h2>
 
-  </header>
+                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close">
+                        </button>
 
+                    </div>
 
-  <main class="container">
+                    <div class="drawer-body">
 
-    <!-- Hero Section -->
-    <section class="my-5">
+                        <div class="navbar-nav d-flex gap-2 ms-auto">
 
-      <h1 id="pageTitle">
-        Exploring Ideas Across Disciplines
-      </h1>
+                            <a href="index.html" class="nav-link active" aria-current="page">
+                                Home
+                            </a>
 
-      <p id="note">
-        Welcome to my personal project catalogue.
-        Explore my work in GIS, remote sensing,
-        UX research, visual design, event management,
-        academic research, and data analysis.
-      </p>
+                            <a href="detail.html?id=1" class="nav-link">
+                                Details
+                            </a>
 
-      <button
-        type="button"
-        id="noteBtn"
-        class="btn-subtle theme-secondary"
-        aria-controls="note"
-        aria-expanded="true">
-        Hide introduction
-      </button>
+                            <a href="contact.html" class="nav-link">
+                                Contact
+                            </a>
 
-    </section>
+                            <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">
+                                Dark mode
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </dialog>
+
+            </div>
+
+        </nav>
+
+    </header>
 
 
-    <!-- Project Catalogue -->
-    <section id="projects" class="my-5">
+    <main class="container">
 
-      <h2>Project Catalogue</h2>
+        <!-- Hero Section -->
+        <section class="my-5">
 
-      <p>
-        Browse projects by category or search for
-        specific topics, tools, and skills.
-      </p>
+            <h1 id="pageTitle">
+                Exploring Ideas Across Disciplines
+            </h1>
 
+            <p id="note">
+                Welcome to my personal project catalogue.
+                Explore my work in GIS, remote sensing,
+                UX research, visual design, event management,
+                academic research, and data analysis.
+            </p>
 
-      <!-- Search -->
-      <div class="my-4">
+            <button type="button" id="noteBtn" class="btn-subtle theme-secondary" aria-controls="note"
+                aria-expanded="true">
+                Hide introduction
+            </button>
 
-        <label for="searchBox" class="form-label">
-          Search Projects
-        </label>
-
-        <input
-          type="search"
-          id="searchBox"
-          class="form-control"
-          placeholder="Search projects, tools, or topics">
-
-      </div>
+        </section>
 
 
-      <!-- Category Filters -->
-      <div
-        class="d-flex flex-wrap gap-2 mb-3"
-        id="filters"
-        role="group"
-        aria-label="Filter projects by category">
+        <!-- Project Catalogue -->
+        <section id="projects" class="my-5">
 
-        <button
-          type="button"
-          class="btn-solid theme-primary filter-btn is-active"
-          data-category="All"
-          aria-pressed="true">
-          All
-        </button>
+            <h2>Project Catalogue</h2>
 
-        <button
-          type="button"
-          class="btn-solid theme-primary filter-btn"
-          data-category="GIS & Remote Sensing"
-          aria-pressed="false">
-          GIS & Remote Sensing
-        </button>
-
-        <button
-          type="button"
-          class="btn-solid theme-primary filter-btn"
-          data-category="UX Research"
-          aria-pressed="false">
-          UX Research
-        </button>
-
-        <button
-          type="button"
-          class="btn-solid theme-primary filter-btn"
-          data-category="UX/UI Design"
-          aria-pressed="false">
-          UX/UI Design
-        </button>
-
-        <button
-          type="button"
-          class="btn-solid theme-primary filter-btn"
-          data-category="Visual Design"
-          aria-pressed="false">
-          Visual Design
-        </button>
-
-        <button
-          type="button"
-          class="btn-solid theme-primary filter-btn"
-          data-category="Event Management"
-          aria-pressed="false">
-          Event Management
-        </button>
-
-        <button
-          type="button"
-          class="btn-solid theme-primary filter-btn"
-          data-category="Research"
-          aria-pressed="false">
-          Research
-        </button>
-
-        <button
-          type="button"
-          class="btn-solid theme-primary filter-btn"
-          data-category="Data Analysis"
-          aria-pressed="false">
-          Data Analysis
-        </button>
-
-      </div>
+            <p>
+                Browse projects by category or search for
+                specific topics, tools, and skills.
+            </p>
 
 
-      <!-- Project Count -->
-      <p
-        id="count"
-        role="status"
-        aria-live="polite">
-      </p>
+            <!-- Search -->
+            <div class="my-4">
+
+                <label for="searchBox" class="form-label">
+                    Search Projects
+                </label>
+
+                <input type="search" id="searchBox" class="form-control"
+                    placeholder="Search projects, tools, or topics">
+
+            </div>
 
 
-      <!-- Saved Counter -->
-      <p>
-        Saved Projects:
-        <span id="savedCount">0</span>
-      </p>
+            <!-- Category Filters -->
+            <div class="d-flex flex-wrap gap-2 mb-3" id="filters" role="group" aria-label="Filter projects by category">
+
+                <button type="button" class="btn-solid theme-primary filter-btn is-active" data-category="All"
+                    aria-pressed="true">
+                    All
+                </button>
+
+                <button type="button" class="btn-solid theme-primary filter-btn" data-category="GIS & Remote Sensing"
+                    aria-pressed="false">
+                    GIS & Remote Sensing
+                </button>
+
+                <button type="button" class="btn-solid theme-primary filter-btn" data-category="UX Research"
+                    aria-pressed="false">
+                    UX Research
+                </button>
+
+                <button type="button" class="btn-solid theme-primary filter-btn" data-category="UX/UI Design"
+                    aria-pressed="false">
+                    UX/UI Design
+                </button>
+
+                <button type="button" class="btn-solid theme-primary filter-btn" data-category="Visual Design"
+                    aria-pressed="false">
+                    Visual Design
+                </button>
+
+                <button type="button" class="btn-solid theme-primary filter-btn" data-category="Event Management"
+                    aria-pressed="false">
+                    Event Management
+                </button>
+
+                <button type="button" class="btn-solid theme-primary filter-btn" data-category="Research"
+                    aria-pressed="false">
+                    Research
+                </button>
+
+                <button type="button" class="btn-solid theme-primary filter-btn" data-category="Data Analysis"
+                    aria-pressed="false">
+                    Data Analysis
+                </button>
+
+            </div>
 
 
-      <!-- Dynamic Project Cards -->
-      <!-- JavaScript generates all project cards here -->
-      <div
-        class="row g-4"
-        id="projectList">
-      </div>
-
-    </section>
-
-  </main>
+            <!-- Project Count -->
+            <p id="count" role="status" aria-live="polite">
+            </p>
 
 
-  <!-- Footer -->
-  <footer class="container my-5">
+            <!-- Saved Counter -->
+            <p>
+                Saved Projects:
+                <span id="savedCount">0</span>
+            </p>
 
-    <hr>
 
-    <div class="d-flex justify-content-between flex-wrap gap-3">
+            <!-- Dynamic Project Cards -->
+            <!-- JavaScript generates all project cards here -->
+            <div class="row g-4" id="projectList">
+            </div>
 
-      <p>
-        © 2026 Livia Hu. All rights reserved.
-      </p>
+        </section>
 
-      <a href="contact.html">
-        Contact Me
-      </a>
+    </main>
 
-    </div>
 
-  </footer>
+    <!-- Footer -->
+    <footer class="container my-5">
+
+        <hr>
+
+        <div class="d-flex justify-content-between flex-wrap gap-3">
+
+            <p>
+                © 2026 Livia Hu. All rights reserved.
+            </p>
+
+            <a href="contact.html">
+                Contact Me
+            </a>
+
+        </div>
+
+    </footer>
 
 </body>
+
 </html>
