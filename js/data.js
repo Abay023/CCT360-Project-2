@@ -4,7 +4,7 @@ const projects = [
     title: "Wildfire Spatial Analysis",
     category: "GIS & Remote Sensing",
     description: "Exploring wildfire patterns and environmental conditions through geographic information systems and spatial analysis.",
-    image: "images/wildfire.jpg",
+    image: "images/wildfire.png",
     tools: ["ArcGIS", "Spatial Analysis"],
     type: "Geospatial Research"
   },
