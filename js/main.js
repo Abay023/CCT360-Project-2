@@ -1,0 +1,336 @@
+// ========================================
+// Project Atlas - Main JavaScript
+// CCT360 Project 2
+// ========================================
+
+
+// ----------------------------------------
+// 1. Show / Hide Introduction
+// ----------------------------------------
+
+const noteInfo = document.querySelector("#note");
+const noteButton = document.querySelector("#noteBtn");
+
+// Toggle introduction visibility
+if (noteInfo && noteButton) {
+
+  noteButton.addEventListener("click", () => {
+
+    const hideStatus = noteInfo.classList.toggle("d-none");
+
+    if (hideStatus === true) {
+
+      noteButton.textContent = "Show introduction";
+      noteButton.setAttribute("aria-expanded", "false");
+
+    } else {
+
+      noteButton.textContent = "Hide introduction";
+      noteButton.setAttribute("aria-expanded", "true");
+
+    }
+
+  });
+
+}
+
+
+// ----------------------------------------
+// 2. Dark Mode Toggle
+// ----------------------------------------
+
+const themeBtn = document.querySelector("#themeBtn");
+
+// Switch between light and dark themes
+if (themeBtn) {
+
+  themeBtn.addEventListener("click", () => {
+
+    const root = document.documentElement;
+
+    const goDark =
+      root.getAttribute("data-bs-theme") !== "dark";
+
+    root.setAttribute(
+      "data-bs-theme",
+      goDark ? "dark" : "light"
+    );
+
+    themeBtn.textContent =
+      goDark ? "Light mode" : "Dark mode";
+
+    themeBtn.setAttribute("aria-pressed", String(goDark));
+
+  });
+
+}
+
+
+// ----------------------------------------
+// 3. Generate Project Cards
+// ----------------------------------------
+
+// Create HTML for one project
+function cardHTML(project) {
+
+  return `
+    <div class="col-12 md:col-6 lg:col-4">
+
+      <article class="card h-100">
+
+        <img
+          src="${project.image}"
+          class="card-img-top"
+          alt="${project.title}"
+          loading="lazy"
+        >
+
+        <div class="card-body d-flex flex-column">
+
+          <p class="project-category">
+            ${project.category}
+          </p>
+
+          <h3 class="card-title">
+            ${project.title}
+          </h3>
+
+          <p class="card-text">
+            ${project.description}
+          </p>
+
+          <p class="project-tools">
+            <strong>Tools:</strong>
+            ${project.tools.join(", ")}
+          </p>
+
+          <p class="project-type">
+            <strong>Type:</strong>
+            ${project.type}
+          </p>
+
+          <div class="d-flex gap-2 mt-auto">
+
+            <a
+              href="detail.html?id=${project.id}"
+              class="btn-solid theme-primary">
+              Details
+            </a>
+
+            <button
+              type="button"
+              class="btn-subtle theme-secondary save-btn"
+              data-id="${project.id}"
+              aria-pressed="false">
+              Save
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+  `;
+
+}
+
+
+// ----------------------------------------
+// 4. Render Project Cards
+// ----------------------------------------
+
+const projectList = document.querySelector("#projectList");
+
+const count = document.querySelector("#count");
+
+const searchBox = document.querySelector("#searchBox");
+
+const filterButtons =
+  document.querySelectorAll(".filter-btn");
+
+let activeCategory = "All";
+
+
+// Store saved project IDs
+const savedIds = [];
+
+
+// Display projects based on search and category
+function renderProjects() {
+
+  if (!projectList) {
+    return;
+  }
+
+  const searchText = searchBox
+    ? searchBox.value.toLowerCase().trim()
+    : "";
+
+  const filteredProjects = projects.filter(project => {
+
+    const matchesCategory =
+      activeCategory === "All" ||
+      project.category === activeCategory;
+
+    const searchableText = [
+      project.title,
+      project.category,
+      project.description,
+      project.type,
+      ...project.tools
+    ].join(" ").toLowerCase();
+
+    const matchesSearch =
+      searchableText.includes(searchText);
+
+    return matchesCategory && matchesSearch;
+
+  });
+
+
+  // Generate cards using data.js
+  projectList.innerHTML =
+    filteredProjects.map(cardHTML).join("");
+
+
+  // Update result counter
+  if (count) {
+
+    count.textContent =
+      `${filteredProjects.length} project(s) found`;
+
+  }
+
+
+  // Restore saved button appearance after rendering
+  const saveButtons =
+    projectList.querySelectorAll(".save-btn");
+
+  saveButtons.forEach(button => {
+
+    const id = Number(button.dataset.id);
+
+    if (savedIds.includes(id)) {
+
+      button.classList.add("is-saved");
+      button.textContent = "Saved";
+      button.setAttribute("aria-pressed", "true");
+
+    }
+
+  });
+
+}
+
+
+// ----------------------------------------
+// 5. Search Projects
+// ----------------------------------------
+
+// Update project cards when the search changes
+if (searchBox) {
+
+  searchBox.addEventListener("input", () => {
+
+    renderProjects();
+
+  });
+
+}
+
+
+// ----------------------------------------
+// 6. Category Filtering
+// ----------------------------------------
+
+// Update the active category and its button
+filterButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    activeCategory = button.dataset.category;
+
+    filterButtons.forEach(btn => {
+
+      const isActive = btn === button;
+
+      btn.classList.toggle("is-active", isActive);
+
+      btn.setAttribute(
+        "aria-pressed",
+        String(isActive)
+      );
+
+    });
+
+    renderProjects();
+
+  });
+
+});
+
+
+// ----------------------------------------
+// 7. Save / Unsave Projects
+// ----------------------------------------
+
+const savedCount =
+  document.querySelector("#savedCount");
+
+// Handle clicks on dynamically generated Save buttons
+if (projectList) {
+
+  projectList.addEventListener("click", event => {
+
+    const button = event.target.closest(".save-btn");
+
+    if (!button) {
+      return;
+    }
+
+    const id = Number(button.dataset.id);
+
+    const isSaved =
+      button.classList.toggle("is-saved");
+
+    button.textContent =
+      isSaved ? "Saved" : "Save";
+
+    button.setAttribute(
+      "aria-pressed",
+      String(isSaved)
+    );
+
+    if (isSaved) {
+
+      if (!savedIds.includes(id)) {
+        savedIds.push(id);
+      }
+
+    } else {
+
+      const index = savedIds.indexOf(id);
+
+      if (index !== -1) {
+        savedIds.splice(index, 1);
+      }
+
+    }
+
+    if (savedCount) {
+      savedCount.textContent = savedIds.length;
+    }
+
+  });
+
+}
+
+
+// ----------------------------------------
+// 8. Initialize Project Catalogue
+// ----------------------------------------
+
+// Render all eight projects when the page loads
+renderProjects();
