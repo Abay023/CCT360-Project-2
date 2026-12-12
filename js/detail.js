@@ -1,5 +1,11 @@
 // ========================================
-// Dark Mode Toggle
+// Project Atlas - Detail Page JavaScript
+// CCT360 Project 2
+// ========================================
+
+
+// ========================================
+// 1. Dark Mode Toggle
 // ========================================
 
 const themeBtn = document.querySelector("#themeBtn");
@@ -29,7 +35,7 @@ if (themeBtn) {
 }
 
 // ========================================
-// Dynamic Project Detail Page
+// 2. Dynamic Project Detail Page
 // ========================================
 
 // Find the selected project using its URL ID
