@@ -249,3 +249,24 @@ function initializeWelcomeDialog() {
 
 // Initialize welcome dialog
 initializeWelcomeDialog();
+
+// ========================================
+// 5. Navbar Saved Counter
+// ========================================
+
+// Display saved project count in the navbar
+function updateNavbarSavedCount() {
+
+  const savedCount = document.querySelector("#savedCount");
+
+  if (!savedCount) {
+    return;
+  }
+
+  const savedProjects = getSavedProjects();
+
+  savedCount.textContent = savedProjects.length;
+}
+
+// Initialize navbar saved counter
+updateNavbarSavedCount();

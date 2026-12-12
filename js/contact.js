@@ -147,3 +147,37 @@ if (contactForm) {
   });
 
 }
+
+
+// ========================================
+// 6. Navbar Saved Counter
+// ========================================
+
+// Display saved project count in the navbar
+function updateNavbarSavedCount() {
+
+  const savedCount = document.querySelector("#savedCount");
+
+  if (!savedCount) {
+    return;
+  }
+
+  let savedProjects = [];
+
+  try {
+    savedProjects =
+      JSON.parse(localStorage.getItem("savedProjects")) || [];
+
+    if (!Array.isArray(savedProjects)) {
+      savedProjects = [];
+    }
+
+  } catch (error) {
+    savedProjects = [];
+  }
+
+  savedCount.textContent = savedProjects.length;
+}
+
+// Initialize navbar saved counter
+updateNavbarSavedCount();

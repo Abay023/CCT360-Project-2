@@ -1,19 +1,19 @@
 const projects = [
 
-  // Project 0: Introduction
-  {
-    id: 0,
-    title: "Welcome to Project Atlas",
-    category: "Project Guide",
-    description: "Welcome to Project Atlas, a personal catalogue of interdisciplinary projects. Explore my work across design, research, technology, and event management.",
-    image: "images/project-atlas.jpg",
-    tools: ["Search", "Category Filtering", "Saved Projects"],
-    type: "Website Guide",
-    overview: "Project Atlas helps visitors explore my work across different disciplines. Each project has its own detail page, where you can learn about its background, methods, tools, and focus.",
-    results: "To explore a project, visit the homepage and browse the catalogue. You can search by keywords or filter by category. When you find an interesting project, click Details to learn more or Save to add it to your saved projects.",
-    faqOne: "Project Atlas is a personal portfolio catalogue that organizes projects across GIS, remote sensing, UX/UI design, visual design, research, and event management.",
-    faqTwo: "Visit the homepage, use the search bar or category filters, and click Details on a project card to view its information. You can also save projects that interest you."
-  },
+// Project 0: Details Page Introduction
+{
+  id: 0,
+  title: "How to Explore Project Details",
+  category: "User Guide",
+  description: "Welcome to the Details page! Here, you can explore individual projects and learn more about their background, methods, tools, and outcomes.",
+  image: "images/find-way.jpg",
+  tools: ["Project Browsing", "Project Details", "Saved Projects"],
+  type: "Page Guide",
+  overview:  "To get started, return to the Home page and browse the project catalogue. You can use the search bar or category filters to find projects that interest you. Click the Details button on any project card to open its individual detail page.",
+  results: "Each project detail page provides an overview of the project, the methods and tools used, its main focus, and additional information. You can also explore the FAQ section and project information sidebar.",
+  faqOne:  "Go to the Home page, find a project that interests you, and click the Details button on its card. The selected project's information will appear on this page.",
+  faqTwo: "Each detail page includes a project overview, methods and tools, project focus, frequently asked questions, and a sidebar with project information."
+},
 
   // Project #: Project Cards
   {
@@ -24,14 +24,10 @@ const projects = [
     image: "images/wildfire.png",
     tools: ["ArcGIS", "Spatial Analysis"],
     type: "Geospatial Research",
-    overview:
-      "This project explores the environmental impacts of wildfire using geographic information systems and remote sensing. It focuses on identifying affected areas and understanding changes in vegetation.",
-    results:
-      "The project examines wildfire-affected areas through spatial analysis and vegetation indices to support the interpretation of environmental changes.",
-    faqOne:
-      "This project investigates wildfire impacts on vegetation by comparing geographic and satellite imagery data.",
-    faqTwo:
-      "ArcGIS and spatial analysis techniques are used to process, visualize, and interpret geographic information."
+    overview: "This project explores the environmental impacts of wildfire using geographic information systems and remote sensing. It focuses on identifying affected areas and understanding changes in vegetation.",
+    results:  "The project examines wildfire-affected areas through spatial analysis and vegetation indices to support the interpretation of environmental changes.",
+    faqOne:  "This project investigates wildfire impacts on vegetation by comparing geographic and satellite imagery data.",
+    faqTwo:  "ArcGIS and spatial analysis techniques are used to process, visualize, and interpret geographic information."
   },
 
   {
@@ -42,14 +38,10 @@ const projects = [
     image: "images/satellite.jpg",
     tools: ["Remote Sensing", "Image Analysis"],
     type: "Environmental Research",
-    overview:
-      "This project explores how satellite imagery can be used to observe environmental conditions and changes over time.",
-    results:
-      "The project focuses on interpreting satellite imagery, identifying spatial patterns, and understanding environmental changes through remote sensing.",
-    faqOne:
-      "This project examines environmental changes using satellite imagery and image analysis techniques.",
-    faqTwo:
-      "Remote sensing and image analysis techniques are used to interpret satellite data."
+    overview: "This project explores how satellite imagery can be used to observe environmental conditions and changes over time.",
+    results:  "The project focuses on interpreting satellite imagery, identifying spatial patterns, and understanding environmental changes through remote sensing.",
+    faqOne:  "This project examines environmental changes using satellite imagery and image analysis techniques.",
+    faqTwo:  "Remote sensing and image analysis techniques are used to interpret satellite data."
   },
 
   {
@@ -60,14 +52,10 @@ const projects = [
     image: "images/usability.jpg",
     tools: ["Usability Testing", "User Research"],
     type: "UX Research",
-    overview:
-      "This project investigates how users interact with digital interfaces and identifies usability challenges through user research and testing.",
-    results:
-      "The project focuses on identifying navigation difficulties, understanding user expectations, and developing recommendations for improving usability.",
-    faqOne:
-      "This project evaluates the usability of a digital interface by observing how participants complete tasks and interact with its features.",
-    faqTwo:
-      "Usability testing and user research methods are used to collect feedback and identify opportunities for improvement."
+    overview: "This project investigates how users interact with digital interfaces and identifies usability challenges through user research and testing.",
+    results: "The project focuses on identifying navigation difficulties, understanding user expectations, and developing recommendations for improving usability.",
+    faqOne:  "This project evaluates the usability of a digital interface by observing how participants complete tasks and interact with its features.",
+    faqTwo:  "Usability testing and user research methods are used to collect feedback and identify opportunities for improvement."
   },
 
   {
