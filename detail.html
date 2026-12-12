@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Details | Project Atlas</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="container my-4">
+
+        <nav class="d-flex justify-content-between align-items-center flex-wrap gap-3" aria-label="Main navigation">
+
+            <a href="index.html" class="navbar-brand">
+                Project Atlas
+            </a>
+
+            <div class="d-flex gap-2 flex-wrap">
+
+                <a href="index.html" class="btn-subtle theme-secondary">
+                    Projects
+                </a>
+
+                <a href="detail.html" class="btn-subtle theme-secondary" aria-current="page">
+                    Project Details
+                </a>
+
+                <a href="contact.html" class="btn-subtle theme-secondary">
+                    Contact
+                </a>
+
+                <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">
+                    Dark mode
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- Back Navigation -->
+        <div class="my-4">
+
+            <a href="index.html" class="btn-subtle theme-secondary">
+                ← Back to Projects
+            </a>
+
+        </div>
+
+
+        <!-- Project Introduction -->
+        <section class="my-5">
+
+            <p id="detailCategory" class="project-category"></p>
+
+            <h1 id="detailTitle">
+                Project Details
+            </h1>
+
+            <p id="detailDescription"></p>
+
+        </section>
+
+
+        <!-- Main Content + Sidebar -->
+        <div class="row g-4 my-4">
+
+            <!-- Main Content -->
+            <div class="col-12 lg:col-8">
+
+                <article>
+
+                    <!-- Project Image -->
+                    <section class="mb-4">
+
+                        <h2>Project Overview</h2>
+
+                        <img id="detailImage" src="" alt="" class="img-fluid rounded">
+
+                        <p id="detailOverview" class="my-3"></p>
+
+                    </section>
+
+
+                    <!-- Project Methods -->
+                    <section class="my-5">
+
+                        <h2>Methods & Tools</h2>
+
+                        <p>
+                            This project involves the following
+                            tools and approaches:
+                        </p>
+
+                        <ul id="detailTools"></ul>
+
+                    </section>
+
+
+                    <!-- Project Results -->
+                    <section class="my-5">
+
+                        <h2>Project Focus</h2>
+
+                        <p id="detailResults"></p>
+
+                    </section>
+
+
+                    <!-- FAQ Accordion -->
+                    <section class="my-5">
+
+                        <h2>Frequently Asked Questions</h2>
+
+                        <div class="accordion" id="projectFAQ">
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header">
+
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                                        What is this project about?
+                                    </button>
+
+                                </h3>
+
+                                <div id="faqOne" class="accordion-collapse collapse show">
+
+                                    <div class="accordion-body" id="faqAnswerOne">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header">
+
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                                        What tools were used?
+                                    </button>
+
+                                </h3>
+
+                                <div id="faqTwo" class="accordion-collapse collapse">
+
+                                    <div class="accordion-body" id="faqAnswerTwo">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </article>
+
+            </div>
+
+
+            <!-- Sidebar -->
+            <aside class="col-12 lg:col-4">
+
+                <div class="card">
+
+                    <div class="card-body">
+
+                        <h2 class="h4">Project Information</h2>
+
+                        <dl class="project-metadata">
+
+                            <dt>Category</dt>
+                            <dd id="metaCategory"></dd>
+
+                            <dt>Project Type</dt>
+                            <dd id="metaType"></dd>
+
+                            <dt>Tools</dt>
+                            <dd id="metaTools"></dd>
+
+                        </dl>
+
+                        <a href="contact.html" class="btn-solid theme-primary">
+                            Contact About This Project
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="container my-5">
+
+        <hr>
+
+        <div class="d-flex justify-content-between flex-wrap gap-3">
+
+            <p>
+                © 2026 Livia Hu. All rights reserved.
+            </p>
+
+            <a href="contact.html">
+                Contact Me
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
