@@ -92,3 +92,20 @@ aside .card {
 .navbar-nav .nav-link.active:hover {
   color: #ffffff;
 }
+
+/* Equal width navigation buttons in mobile drawer */
+@media (max-width: 576px) {
+
+  .navbar-nav {
+    width: 100%;
+  }
+
+  .navbar-nav .nav-link {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Center Saved Projects counter */
+  #navbarNav .drawer-body > p {
+    text-align: center;
+}

@@ -131,7 +131,23 @@ function renderProjectDetails() {
 
   document.querySelector("#faqAnswerTwo").textContent =
     project.faqTwo || project.tools.join(", ");
+  // FAQ questions
+  const faqQuestionOne = document.querySelector("#faqQuestionOne");
+  const faqQuestionTwo = document.querySelector("#faqQuestionTwo");
 
+  if (faqQuestionOne) {
+    faqQuestionOne.textContent =
+      project.id === 0
+        ? "How do I view a specific project?"
+        : "What is this project about?";
+  }
+
+  if (faqQuestionTwo) {
+    faqQuestionTwo.textContent =
+      project.id === 0
+        ? "What information is available on a detail page?"
+        : "What tools were used?";
+  }
 
   // Sidebar metadata
   document.querySelector("#metaCategory").textContent =
