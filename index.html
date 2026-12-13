@@ -73,16 +73,16 @@
 
 
                         </div>
-                        
+
                         <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">
                             Dark mode
                         </button>
 
                         <!-- Saved Projects Counter  -->
                         <p class="mb-0 ms-3">
-                            Saved Projects: <span id="savedCount">0</span>
+                            Saved Projects: <span id="savedCount" aria-live="polite">0</span>
                         </p>
-                        
+
 
                     </div>
 
@@ -98,26 +98,29 @@
     <main class="container">
 
         <!-- Hero Section -->
-        <section class="my-5">
+        <section class="hero my-5">
 
-            <h1 id="pageTitle">
-                Exploring Ideas Across Disciplines
-            </h1>
+            <div class="d-flex flex-column align-items-start gap-3">
 
-            <p id="note">
-                Welcome to my personal project catalogue.
-                Explore my work in GIS, remote sensing,
-                UX research, visual design, event management,
-                academic research, and data analysis.
-            </p>
+                <h1 id="pageTitle" class="mb-0">
+                    Exploring Ideas Across Disciplines
+                </h1>
 
-            <button type="button" id="noteBtn" class="btn-subtle theme-secondary" aria-controls="note"
-                aria-expanded="true">
-                Hide introduction
-            </button>
+                <p id="note" class="mb-0">
+                    Welcome to my personal project catalogue.
+                    Explore my work in GIS, remote sensing,
+                    UX research, visual design, event management,
+                    academic research, and data analysis.
+                </p>
+
+                <button type="button" id="noteBtn" class="btn-subtle theme-secondary" aria-controls="note"
+                    aria-expanded="true">
+                    Hide introduction
+                </button>
+
+            </div>
 
         </section>
-
 
         <!-- Project Catalogue -->
         <section id="projects" class="my-5">
