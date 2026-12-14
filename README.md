@@ -73,7 +73,7 @@ Most images in `images/` are **third-party placeholder images** used to illustra
 | `event.jpg` | Event Planning & Coordination | External placeholder; original source to be added |
 | `figma-redesign.jpg` | Website Interface Redesign | External placeholder; original source to be added |
 | `find-way.jpg` | Project guide | External placeholder; original source to be added |
-| `project-atlas.jpg` | Project Atlas image | From External source  |
+| `project-atlas.jpg` | Project Atlas image | 1External source  |
 | `radio-design.jpg` | Retro-Modern Radio Design | External placeholder; original source to be added |
 | `research.jpg` | Academic Research & Writing | External placeholder; original source to be added |
 | `satellite.jpg` | Satellite Imagery Analysis | External placeholder; original source to be added |
