@@ -138,11 +138,10 @@ aside .card {
 /* =========================
    Custom Flexbox: Footer
 ========================= */
-
 .footer-content {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
+  text-align: center;
   gap: var(--spacing-medium);
 }

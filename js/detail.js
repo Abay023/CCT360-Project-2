@@ -8,31 +8,7 @@
 // 1. Dark Mode Toggle
 // ========================================
 
-const themeBtn = document.querySelector("#themeBtn");
-
-// Switch between light and dark mode
-if (themeBtn) {
-
-  themeBtn.addEventListener("click", () => {
-
-    const root = document.documentElement;
-
-    const goDark =
-      root.getAttribute("data-bs-theme") !== "dark";
-
-    root.setAttribute(
-      "data-bs-theme",
-      goDark ? "dark" : "light"
-    );
-
-    themeBtn.textContent =
-      goDark ? "Light mode" : "Dark mode";
-
-    themeBtn.setAttribute("aria-pressed", String(goDark));
-
-  });
-
-}
+// Shared dark mode toggle is handled by main.js.
 
 
 // ========================================
@@ -98,10 +74,37 @@ function renderProjectDetails() {
   detailImage.alt = project.title;
 
 
-  // Project overview
-  document.querySelector("#detailOverview").textContent =
-    project.overview || project.description;
+  // Project overview (with "Read More" functionality)
+  const overviewText = project.overview || project.description || "";
 
+  const overview = document.querySelector("#detailOverview");
+  const moreButton = document.querySelector("#readMoreBtn");
+  const moreContent = document.querySelector("#readMoreContent");
+
+  // Split the overview into complete sentences
+  const sentences = overviewText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+
+  // Show the first two sentences
+  const preview = sentences.slice(0, 2).join(" ").trim();
+
+  // Keep the remaining sentences hidden
+  const remaining = sentences.slice(2).join(" ").trim();
+
+  overview.textContent = preview;
+
+  if (moreButton && moreContent) {
+
+    moreContent.textContent = remaining;
+
+    const hasMore = remaining.length > 0;
+
+    moreButton.hidden = !hasMore;
+    moreContent.hidden = true;
+
+    moreButton.textContent = "Read more";
+    moreButton.setAttribute("aria-expanded", "false");
+
+  }
 
   // Project tools
   const toolsList = document.querySelector("#detailTools");

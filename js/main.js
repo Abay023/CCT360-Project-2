@@ -5,7 +5,7 @@
 
 
 // ----------------------------------------
-// 1. Show / Hide Introduction
+// 1. Read More / Show Less Introduction
 // ----------------------------------------
 
 const noteInfo = document.querySelector("#note");
@@ -20,12 +20,12 @@ if (noteInfo && noteButton) {
 
     if (hideStatus === true) {
 
-      noteButton.textContent = "Show introduction";
+      noteButton.textContent = "Read more";
       noteButton.setAttribute("aria-expanded", "false");
 
     } else {
 
-      noteButton.textContent = "Hide introduction";
+      noteButton.textContent = "Show less";
       noteButton.setAttribute("aria-expanded", "true");
 
     }
@@ -368,4 +368,31 @@ renderProjects();
 // Restore saved counter when the page loads
 if (savedCount) {
   savedCount.textContent = savedIds.length;
+}
+
+// ----------------------------------------
+// 9. Live Character Counter (Contact)
+// ----------------------------------------
+const messageInput = document.querySelector("#message");
+const characterCount = document.querySelector("#charCount");
+if (messageInput && characterCount) {
+  const updateCharacterCount = () => {
+    characterCount.textContent = `${messageInput.value.length} / 500 characters`;
+  };
+  messageInput.addEventListener("input", updateCharacterCount);
+  updateCharacterCount();
+}
+
+// ----------------------------------------
+// 10. Read More / Show Less (Details)
+// ----------------------------------------
+const readMoreBtn = document.querySelector("#readMoreBtn");
+const readMoreContent = document.querySelector("#readMoreContent");
+if (readMoreBtn && readMoreContent) {
+  readMoreBtn.addEventListener("click", () => {
+    const willExpand = readMoreContent.hidden;
+    readMoreContent.hidden = !willExpand;
+    readMoreBtn.textContent = willExpand ? "Show less" : "Read more";
+    readMoreBtn.setAttribute("aria-expanded", String(willExpand));
+  });
 }

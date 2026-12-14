@@ -8,31 +8,7 @@
 // 1. Dark Mode Toggle
 // ----------------------------------------
 
-const themeBtn = document.querySelector("#themeBtn");
-
-// Switch between light and dark themes
-if (themeBtn) {
-
-  themeBtn.addEventListener("click", () => {
-
-    const root = document.documentElement;
-
-    const goDark =
-      root.getAttribute("data-bs-theme") !== "dark";
-
-    root.setAttribute(
-      "data-bs-theme",
-      goDark ? "dark" : "light"
-    );
-
-    themeBtn.textContent =
-      goDark ? "Light mode" : "Dark mode";
-
-    themeBtn.setAttribute("aria-pressed", String(goDark));
-
-  });
-
-}
+// Shared dark mode toggle is handled by main.js.
 
 
 // ----------------------------------------
@@ -57,18 +33,7 @@ const formStatus = document.querySelector("#formStatus");
 // ----------------------------------------
 
 // Update the character count as the user types
-if (message && charCount) {
-
-  message.addEventListener("input", () => {
-
-    const currentLength = message.value.length;
-
-    charCount.textContent =
-      `${currentLength} / 500 characters`;
-
-  });
-
-}
+// Live counter is handled by main.js.
 
 
 // ----------------------------------------

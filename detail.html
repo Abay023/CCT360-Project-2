@@ -12,8 +12,9 @@
 
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
     <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
     <script src="js/detail.js" defer></script>
-
+</head>
 
 <body>
 
@@ -130,7 +131,20 @@
 
                         <img id="detailImage" src="" alt="" class="img-fluid rounded">
 
-                        <p id="detailOverview" class="my-3"></p>
+                        <div class="my-3">
+
+                            <p>
+                                <span id="detailOverview"></span>
+                                <span id="readMoreContent" hidden></span>
+                            </p>
+
+                            <button type="button" id="readMoreBtn" class="btn-subtle theme-secondary"
+                                aria-expanded="false" aria-controls="readMoreContent">
+                                Read more
+                            </button>
+
+                        </div>
+
 
                     </section>
 
@@ -265,9 +279,6 @@
                 © 2026 Livia Hu. All rights reserved.
             </p>
 
-            <a href="contact.html">
-                Contact Me
-            </a>
 
         </div>
 
